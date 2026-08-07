@@ -1,0 +1,32 @@
+services:
+  classifier:
+    image: vllm/vllm-openai:latest
+    ports:
+      - "8001:8000"
+    ipc: host
+    environment:
+      HUGGING_FACE_HUB_TOKEN: ${HUGGING_FACE_HUB_TOKEN:?set in deploy/classifier/.env}
+    command:
+      - --model
+      - ${CLASSIFIER_MODEL:-meta-llama/Meta-Llama-3.1-8B-Instruct}
+      - --served-model-name
+      - ${CLASSIFIER_MODEL:-meta-llama/Meta-Llama-3.1-8B-Instruct}
+      - --api-key
+      - ${VLLM_API_KEY:?set in deploy/classifier/.env}
+      - --dtype
+      - auto
+      - --gpu-memory-utilization
+      - ${GPU_MEMORY_UTILIZATION:-0.90}
+      - --tensor-parallel-size
+      - ${TENSOR_PARALLEL_SIZE:-1}
+      - --max-model-len
+      - "8192"
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    restart: unless-stopped
+
