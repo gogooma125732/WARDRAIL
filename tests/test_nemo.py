@@ -1,13 +1,14 @@
 import unittest
 from unittest.mock import patch
 
+from guardrail_gateway.config import Settings
 from guardrail_gateway.nemo import NemoInputRail
 
 
 class NemoConfigTests(unittest.IsolatedAsyncioTestCase):
     async def test_runtime_endpoint_and_secret_override_file_defaults(self) -> None:
         rail = NemoInputRail(
-            "guardrails",
+            Settings().nemo_config_path,
             True,
             classifier_base_url="http://classifier.internal/v1",
             classifier_api_key="classifier-secret",

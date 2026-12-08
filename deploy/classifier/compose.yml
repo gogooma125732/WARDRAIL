@@ -2,7 +2,7 @@ services:
   classifier:
     image: vllm/vllm-openai:latest
     ports:
-      - "8001:8000"
+      - "${CLASSIFIER_BIND_ADDRESS:-127.0.0.1}:8001:8000"
     ipc: host
     environment:
       HUGGING_FACE_HUB_TOKEN: ${HUGGING_FACE_HUB_TOKEN:?set in deploy/classifier/.env}

@@ -1,4 +1,5 @@
 from functools import lru_cache
+from pathlib import Path
 
 from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -25,7 +26,7 @@ class Settings(BaseSettings):
     guardrail_enable_nemo: bool = True
     guardrail_max_input_chars: int = Field(default=12_000, ge=1, le=100_000)
     guardrail_max_concurrent_checks: int = Field(default=32, ge=1, le=1024)
-    nemo_config_path: str = "guardrails"
+    nemo_config_path: str = str(Path(__file__).resolve().parent / "guardrails")
 
 
 @lru_cache

@@ -40,6 +40,7 @@ cp deploy/classifier/.env.example deploy/classifier/.env
 ```
 
 Replace `HUGGING_FACE_HUB_TOKEN` and `VLLM_API_KEY` in `deploy/classifier/.env` with real values. Never commit this `.env` file.
+The classifier binds to `127.0.0.1` by default. If the gateway is on another server, set `CLASSIFIER_BIND_ADDRESS` to the classifier host's private interface address and allow port `8001` only from the gateway servers.
 
 ```bash
 docker compose \
@@ -84,7 +85,7 @@ MAIN_LLM_MODEL=meta-llama/Meta-Llama-3.1-70B-Instruct
 
 GUARDRAIL_FAIL_CLOSED=true
 GUARDRAIL_ENABLE_NEMO=true
-GUARDRAIL_CLASSIFIER_TIMEOUT_SECONDS=2.5
+CLASSIFIER_TIMEOUT_SECONDS=2.5
 GUARDRAIL_MAX_CONCURRENT_CHECKS=32
 ```
 

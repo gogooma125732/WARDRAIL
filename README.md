@@ -45,8 +45,8 @@ flowchart LR
 ## Quick Start
 
 ```bash
-git clone https://github.com/YOUR_ACCOUNT/wardrail.git
-cd wardrail
+git clone https://github.com/gogooma125732/WARDRAIL.git
+cd WARDRAIL
 
 python3 -m venv .venv
 source .venv/bin/activate
@@ -145,7 +145,11 @@ pytest
 - Log only non-sensitive metadata such as `request_id`, verdict, and latency—not raw user input.
 - Apply a separate allowlist and least-privilege controls to tools and data access.
 - WARDRAIL does not replace authentication, sandboxing, output filtering, or security monitoring.
-- Add an appropriate `LICENSE` and `SECURITY.md` before publishing the project.
+- Report vulnerabilities privately as described in [SECURITY.md](./SECURITY.md).
+
+## License and model weights
+
+WARDRAIL source code is licensed under [Apache License 2.0](./LICENSE). Third-party Python packages and the vLLM image retain their own licenses. This repository does not distribute Llama model weights; operators must obtain model access and comply with Meta's [Llama 3.1 Community License](https://github.com/meta-llama/llama-models/blob/main/models/llama3_1/LICENSE).
 
 ---
 
